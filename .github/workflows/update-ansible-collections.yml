@@ -1,0 +1,28 @@
+name: Update Ansible collections
+
+# Dependabot covers everything else; it has no Ansible Galaxy support.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 5 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-ansible-collections:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write # Requires also "Allow GitHub Actions to create and approve pull requests" to be enabled in the repository settings
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run Renovate
+        env:
+          RENOVATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes renovate@latest --platform github "$GITHUB_REPOSITORY"
