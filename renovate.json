@@ -1,24 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboard": true,
-  "groupName": "all dependencies",
-  "groupSlug": "all",
-  "packageRules": [
-    {
-      "groupName": "all dependencies",
-      "groupSlug": "all",
-      "matchPackageNames": [
-        "*"
-      ]
-    }
-  ],
-  "labels": [
-    "dependencies"
-  ],
-  "github-actions": {
-    "enabled": false
-  },
-  "nix": {
-    "enabled": true
-  }
+  "description": "Dependabot does not support Ansible Galaxy, so Renovate only updates requirements.yml.",
+  "enabledManagers": ["ansible-galaxy"],
+  "dependencyDashboard": false,
+  "groupName": "ansible collections",
+  "groupSlug": "ansible-collections",
+  "separateMajorMinor": false,
+  "separateMultipleMajor": false,
+  "separateMinorPatch": false,
+  "labels": ["dependencies"]
 }
