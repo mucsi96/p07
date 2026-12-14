@@ -37,12 +37,12 @@ terraform {
 
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = "5.29.0"
+      version = "5.30.0"
     }
 
     twingate = {
       source  = "Twingate/twingate"
-      version = "5.2.0"
+      version = "5.3.0"
     }
 
     github = {
