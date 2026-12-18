@@ -98,7 +98,7 @@ The document-only `static-client-app` **5.0.0** chart provides authenticated SPA
 routing. Faro configuration is compiled into each app; documents need no body
 injection. Terraform publishes storage metadata and owns per-app ForwardAuth
 **10.0.0**, including Grafana in email-header mode. All module sources pin
-**v-106**, including the disabled Party definition.
+**v-107**, including the disabled Party definition.
 `scripts/create.sh` completed on 2026-11-01 with no move blocks: 0 additions,
 1 update (the rotated Netcup refresh token), and 0 deletions. Publishing
 assets and deploying application charts remain owned by the app pipelines.
@@ -131,6 +131,14 @@ Database/storage resources and RBAC subjects/roles were unchanged. Monitoring
 and logging pods are ready. A synthetic Faro ingestion check confirmed that
 exception type, message and stack trace reach VictoriaLogs, while console
 formatting and event attributes remain intact.
+
+The v-107 module update was applied with operator approval on 2026-12-18 using
+`scripts/create.sh`, together with Film Tracker's `film_tracker.tf` (#89):
+61 added (all Film Tracker), 1 changed (the rotated Netcup refresh token) and
+1 destroyed (`observatory_deploy_enabled`, removed from configuration earlier).
+The module update itself changed no resources. v-107 limits the Netcup firewall
+policy listing to 200, which the SCP API now requires. A follow-up plan shows
+only the Netcup token rotation.
 
 ## Application dashboard
 
