@@ -22,7 +22,8 @@ Terraform state, secrets, and the OIDC discovery document live in Azure
 
 Application-specific Terraform lives directly in this repository:
 `hello.tf`, `cooking.tf`, `library.tf`, `learn_language.tf`, `training_log.tf`,
-`expense_tracker.tf`, `observatory.tf`, `backup.tf`, and `bank_email_worker.tf`.
+`expense_tracker.tf`, `film_tracker.tf`, `observatory.tf`, `backup.tf`, and
+`bank_email_worker.tf`.
 The bank email worker source is `workers/bank-email.js`. Party's definition is
 retained in `party.tf.disabled`, matching its previously disabled configuration.
 
