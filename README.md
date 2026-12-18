@@ -132,6 +132,14 @@ and logging pods are ready. A synthetic Faro ingestion check confirmed that
 exception type, message and stack trace reach VictoriaLogs, while console
 formatting and event attributes remain intact.
 
+The v-107 module update was applied with operator approval on 2026-12-18 using
+`scripts/create.sh`, together with Film Tracker's `film_tracker.tf` (#89):
+61 added (all Film Tracker), 1 changed (the rotated Netcup refresh token) and
+1 destroyed (`observatory_deploy_enabled`, removed from configuration earlier).
+The module update itself changed no resources. v-107 limits the Netcup firewall
+policy listing to 200, which the SCP API now requires. A follow-up plan shows
+only the Netcup token rotation.
+
 ## Application dashboard
 
 **Observatory** lives in its own repository,
