@@ -62,6 +62,19 @@ locals {
       schema          = "hello"
       createPlainDump = true
     }),
+    merge(local.backup_db, sensitive(module.film_tracker_postgres_schema.credentials), {
+      name            = "Film tracker"
+      schema          = "film_tracker"
+      createPlainDump = true
+      folderBackups = [
+        {
+          path = "/app/storage/film-tracker"
+        }
+      ]
+      excludeTables = [
+        "extension_keys"
+      ]
+    }),
   ]
   # Match the former list(object) input's optional attributes in the stored JSON.
   backup_dbs_config = [for db in local.backup_databases : merge({
