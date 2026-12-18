@@ -11,14 +11,14 @@ data "azurerm_key_vault_secret" "film_tracker_tmdb_api_key" {
 }
 
 module "film_tracker_postgres_schema" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_postgres_schema?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_postgres_schema?ref=v-107"
 
   database = local.database
   schema   = "film_tracker"
 }
 
 module "film_tracker_app_base" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_app_base?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_app_base?ref=v-107"
 
   github_repository = "film-tracker"
   environment_name  = var.environment_name
@@ -45,7 +45,7 @@ module "film_tracker_app_base" {
 }
 
 module "film_tracker_client_storage" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_static_website?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_static_website?ref=v-107"
 
   name                = "${var.environment_name}filmweb${substr(sha256(var.azure_subscription_id), 0, 8)}"
   resource_group_name = var.environment_name
@@ -55,7 +55,7 @@ module "film_tracker_client_storage" {
 }
 
 module "setup_film_tracker_api" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/register_api?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/register_api?ref=v-107"
   owner  = local.owner
 
   display_name = "Film Tracker API"
@@ -67,7 +67,7 @@ module "setup_film_tracker_api" {
 }
 
 module "setup_film_tracker_web" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/register_web?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/register_web?ref=v-107"
   owner  = local.owner
 
   display_name  = "Film Tracker Web"
@@ -80,7 +80,7 @@ module "setup_film_tracker_web" {
 }
 
 module "film_tracker_forward_auth" {
-  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_app_forwardauth?ref=v-106"
+  source = "git::https://github.com/mucsi96/k8s-modules.git//modules/setup_app_forwardauth?ref=v-107"
 
   name                = "film-tracker"
   namespace           = module.film_tracker_app_base.namespace
