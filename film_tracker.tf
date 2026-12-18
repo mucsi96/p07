@@ -119,3 +119,89 @@ resource "azurerm_key_vault_secret" "film_tracker_db_password" {
   name         = "db-password"
   value        = module.film_tracker_postgres_schema.credentials.password
 }
+
+# The API and the backup app run as UID 65532, and fsGroup does not apply to
+# hostPath, so the node folder is created and owned by 65532:65532 up front.
+resource "kubernetes_job_v1" "film_tracker_storage_owner" {
+  metadata {
+    name      = "film-tracker-storage-owner"
+    namespace = module.film_tracker_app_base.namespace
+  }
+
+  spec {
+    backoff_limit = 2
+
+    template {
+      metadata {}
+
+      spec {
+        restart_policy = "Never"
+
+        container {
+          name    = "chown"
+          image   = "busybox:1.37"
+          command = ["chown", "65532:65532", "/storage"]
+
+          volume_mount {
+            name       = "storage"
+            mount_path = "/storage"
+          }
+        }
+
+        volume {
+          name = "storage"
+          host_path {
+            path = "/data/film-tracker"
+            type = "DirectoryOrCreate"
+          }
+        }
+      }
+    }
+  }
+
+  wait_for_completion = true
+}
+
+resource "kubernetes_persistent_volume_v1" "film_tracker_app_pv" {
+  metadata {
+    name = "film-tracker-app"
+  }
+
+  spec {
+    storage_class_name = ""
+    access_modes       = ["ReadWriteOnce"]
+    capacity = {
+      storage = "5Gi"
+    }
+    persistent_volume_reclaim_policy = "Retain"
+    persistent_volume_source {
+      host_path {
+        path = "/data/film-tracker"
+      }
+    }
+  }
+
+  depends_on = [kubernetes_job_v1.film_tracker_storage_owner]
+}
+
+resource "kubernetes_persistent_volume_v1" "film_tracker_backup_pv" {
+  metadata {
+    name = "film-tracker-backup"
+  }
+
+  spec {
+    storage_class_name = ""
+    access_modes       = ["ReadWriteOnce"]
+    capacity = {
+      storage = "5Gi"
+    }
+    persistent_volume_reclaim_policy = "Retain"
+    persistent_volume_source {
+      host_path {
+        path = "/data/film-tracker"
+      }
+    }
+  }
+
+  depends_on = [kubernetes_job_v1.film_tracker_storage_owner]
+}
