@@ -44,6 +44,7 @@ fi
 app_rows=(
   $'cooking\tcooking'
   $'expense-tracker\texpensetracker'
+  $'film-tracker\tfilm_tracker'
   $'grafana\tgrafana'
   $'hello\thello'
   $'learn-language\tlearn_language'
