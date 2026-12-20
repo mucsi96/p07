@@ -43,6 +43,7 @@ fi
 
 app_rows=(
   $'cooking\tcooking'
+  $'daily-news\tdaily_news'
   $'expense-tracker\texpensetracker'
   $'film-tracker\tfilm_tracker'
   $'grafana\tgrafana'

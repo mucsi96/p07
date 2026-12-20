@@ -75,6 +75,11 @@ locals {
         "extension_keys"
       ]
     }),
+    merge(local.backup_db, sensitive(module.daily_news_postgres_schema.credentials), {
+      name            = "Daily News"
+      schema          = "daily_news"
+      createPlainDump = true
+    }),
   ]
   # Match the former list(object) input's optional attributes in the stored JSON.
   backup_dbs_config = [for db in local.backup_databases : merge({
