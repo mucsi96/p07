@@ -130,6 +130,7 @@ locals {
     module.library_app_base.dashboard_app,
     module.cooking_app_base.dashboard_app,
     module.film_tracker_app_base.dashboard_app,
+    module.daily_news_app_base.dashboard_app,
     module.backup_app_base.dashboard_app,
     {
       name       = "p07"
