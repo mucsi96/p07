@@ -50,6 +50,7 @@ app_rows=(
   $'hello\thello'
   $'learn-language\tlearn_language'
   $'library\tlibrary'
+  $'program-tracker\tprogram_tracker'
   $'training-log\ttraining_log'
 )
 selected_row=
@@ -83,7 +84,7 @@ else
 
   while true; do
     read -r -p "Select app [1-${#app_rows[@]}]: " selection
-    if [[ "$selection" =~ ^[1-9]$ ]] &&
+    if [[ "$selection" =~ ^[1-9][0-9]?$ ]] &&
        (( selection >= 1 && selection <= ${#app_rows[@]} )); then
       selected_row=${app_rows[$((selection - 1))]}
       break
