@@ -42,7 +42,7 @@ terraform {
 
     twingate = {
       source  = "Twingate/twingate"
-      version = "5.3.1"
+      version = "5.4.0"
     }
 
     github = {
