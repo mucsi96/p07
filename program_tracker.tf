@@ -86,12 +86,6 @@ module "program_tracker_forward_auth" {
   # The ZX Spectrum authenticates these routes with its own device token in the API.
   excluded_routes = [
     {
-      path    = "/api/device/submissions"
-      method  = "POST"
-      service = "program-tracker-server"
-      port    = 8080
-    },
-    {
       path    = "/api/device/programs"
       method  = "GET"
       service = "program-tracker-server"
