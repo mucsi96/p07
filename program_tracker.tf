@@ -83,13 +83,33 @@ module "program_tracker_forward_auth" {
   trusted_proxy_cidrs = nonsensitive(sensitive(local.app_forward_auth).trusted_proxy_cidrs)
   session_redis       = sensitive(local.app_forward_auth).session_redis
   gateway_parent_ref  = sensitive(local.app_forward_auth).gateway_parent_ref
-  # The ZX Spectrum authenticates this route with its own device token in the API.
-  excluded_routes = [{
-    path    = "/api/device/submissions"
-    method  = "POST"
-    service = "program-tracker-server"
-    port    = 8080
-  }]
+  # The ZX Spectrum authenticates these routes with its own device token in the API.
+  excluded_routes = [
+    {
+      path    = "/api/device/submissions"
+      method  = "POST"
+      service = "program-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/device/programs"
+      method  = "GET"
+      service = "program-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/device/programs"
+      method  = "POST"
+      service = "program-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/device/programs/favorite"
+      method  = "PUT"
+      service = "program-tracker-server"
+      port    = 8080
+    }
+  ]
 }
 
 # The Rust server needs a postgres:// URL, not the JDBC form the other apps use.
