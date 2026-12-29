@@ -4,10 +4,15 @@ locals {
   film_tracker_app_hostname = "film.${data.azurerm_key_vault_secret.dns_zone.value}"
 }
 
-# Stored by hand in the platform Key Vault before applying.
+# Both keys are stored by hand in the platform Key Vault before applying.
 data "azurerm_key_vault_secret" "film_tracker_tmdb_api_key" {
   key_vault_id = data.azurerm_key_vault.kv.id
   name         = "film-tracker-tmdb-api-key"
+}
+
+data "azurerm_key_vault_secret" "film_tracker_openai_api_key" {
+  key_vault_id = data.azurerm_key_vault.kv.id
+  name         = "film-tracker-openai-api-key"
 }
 
 module "film_tracker_postgres_schema" {
@@ -24,7 +29,8 @@ module "film_tracker_app_base" {
   environment_name  = var.environment_name
   app_name          = "film-tracker"
   app_secrets = {
-    tmdb-api-key = sensitive(data.azurerm_key_vault_secret.film_tracker_tmdb_api_key.value)
+    tmdb-api-key   = sensitive(data.azurerm_key_vault_secret.film_tracker_tmdb_api_key.value)
+    openai-api-key = sensitive(data.azurerm_key_vault_secret.film_tracker_openai_api_key.value)
   }
   deployment_secrets = {
     client-storage-config = jsonencode(module.film_tracker_client_storage.deployment_config)
