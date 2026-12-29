@@ -92,13 +92,21 @@ module "film_tracker_forward_auth" {
   trusted_proxy_cidrs = nonsensitive(sensitive(local.app_forward_auth).trusted_proxy_cidrs)
   session_redis       = sensitive(local.app_forward_auth).session_redis
   gateway_parent_ref  = sensitive(local.app_forward_auth).gateway_parent_ref
-  # The browser extension authenticates this route with its own key in the API.
-  excluded_routes = [{
-    path    = "/api/extension/films"
-    method  = "POST"
-    service = "film-tracker-server"
-    port    = 8080
-  }]
+  # The browser extension authenticates these routes with its own key in the API.
+  excluded_routes = [
+    {
+      path    = "/api/extension/films"
+      method  = "POST"
+      service = "film-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/extension/films"
+      method  = "GET"
+      service = "film-tracker-server"
+      port    = 8080
+    }
+  ]
 }
 
 # The Rust server needs a postgres:// URL, not the JDBC form the other apps use.
