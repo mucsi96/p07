@@ -400,6 +400,8 @@ that prefix. Populate all of these before running `scripts/create.sh`:
 | `library-openai-api-key` | `p07-library` | `openai-api-key` |
 | `cooking-claude-api-key` | `p07-cooking` | `claude-api-key` |
 | `cooking-openai-api-key` | `p07-cooking` | `openai-api-key` |
+| `film-tracker-tmdb-api-key` | `p07-film-tracker` | `tmdb-api-key` |
+| `film-tracker-openai-api-key` | `p07-film-tracker` | `openai-api-key` |
 
 Terraform will write back the following Key Vault secrets after a successful
 apply: `host`, `ssh-user-name`, `ssh-port`, `ssh-private-key`, the rotated
