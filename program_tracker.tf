@@ -50,7 +50,7 @@ module "setup_program_tracker_api" {
   owner  = local.owner
 
   display_name = "Program Tracker API"
-  roles        = ["readPrograms", "manageDevices", "manageAssignments"]
+  roles        = ["readPrograms", "manageDevices", "manageAssignments", "manageMessages"]
 
   k8s_oidc_issuer_url           = module.setup_cluster.oidc_issuer_url
   k8s_service_account_namespace = "program-tracker"
@@ -106,6 +106,18 @@ module "program_tracker_forward_auth" {
     {
       path    = "/api/device/assignments"
       method  = "GET"
+      service = "program-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/device/messages"
+      method  = "GET"
+      service = "program-tracker-server"
+      port    = 8080
+    },
+    {
+      path    = "/api/device/messages/read"
+      method  = "PUT"
       service = "program-tracker-server"
       port    = 8080
     }
